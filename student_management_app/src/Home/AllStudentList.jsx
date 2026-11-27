@@ -1,17 +1,32 @@
 import { usestudent } from "../StudentContextApi";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
+import DeleteMsg from "../ShowMsg/DeleteMsg";
+import { useState } from "react";
 export default function AllStudentList() {
-    const {allstudent,studentfilter,deletestudent} = usestudent()
+    const {allstudent,studentfilter,deletestudent,showmsg,deletemsg} = usestudent()
+    const [deletename,setDeleteName] = useState('')
    const navigate = useNavigate()
     function editbtn(index){
       studentfilter(index)
       navigate('/addstudent');
     }
+
       function deletebtn(student){
-        deletestudent(student)
+  
+           deletestudent(student)
+            deletemsg()
+            setDeleteName(student.name)
+        
       }
+function closemsg(){
+  deletemsg()
+}
   return (
+    <>    {showmsg.delete &&(
+          <DeleteMsg onClose={closemsg} studentName = {deletename}/>
+      )}
     <div className="mx-auto max-w-5xl rounded-2xl border border-amber-500/20 bg-[#121212] p-6 shadow-2xl shadow-black/60 sm:p-10">
+  
       {/* Header Section */}
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-zinc-800 pb-5 sm:flex-row sm:items-center">
         <div>
@@ -95,5 +110,6 @@ export default function AllStudentList() {
         </table>
       </div>
     </div>
+    </>
   );
 }
